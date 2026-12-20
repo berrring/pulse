@@ -21,6 +21,12 @@ toggleFault('faultStampede', 'stampede');
 toggleFault('faultDb', 'slowDb');
 toggleFault('faultCb', 'circuitBreaker', 'ok-active');
 
+document.getElementById('spikeBtn').onclick = () => {
+  state.rps = 14000;
+  document.getElementById('rps').value = '14000';
+  document.getElementById('rpsVal').textContent = '14,000 RPS';
+};
+
 function updateMetrics(sim) {
   document.getElementById('kpiBar').innerHTML = [
     ['P50 LATENCY', `${sim.p50} ms`, sim.p50 > 180 ? '#EF4444' : '#38BDF8'],
